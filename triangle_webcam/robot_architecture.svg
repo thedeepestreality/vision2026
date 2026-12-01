@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="620" viewBox="0 0 1320 620"
+     role="img" aria-labelledby="title description">
+  <title id="title">Vision-guided differential-drive robot</title>
+  <desc id="description">A USB webcam sends frames to a Raspberry Pi or Orange Pi running
+    OpenCV. The single-board computer sends signed left and right speed commands over USB
+    serial to an Arduino. The Arduino commands a dual-channel motor shield with PWM and
+    direction. Each driver channel powers one motor and wheel. The battery feeds the motor
+    supply and a separate regulator for the single-board computer.</desc>
+
+  <defs>
+    <marker id="signal-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#2359a5"/>
+    </marker>
+    <marker id="power-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#a04415"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #18283b; }
+      .title { font-size: 32px; font-weight: 700; }
+      .heading { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #42566b; }
+      .label { font-size: 13px; font-weight: 600; }
+      .card { fill: #fff; stroke: #b6c7da; stroke-width: 1.5; }
+      .motor-card { fill: #fff; stroke: #caa98e; stroke-width: 1.5; }
+      .signal, .power { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+      .signal { stroke: #2359a5; }
+      .power { stroke: #a04415; }
+      .signal-label { fill: #2359a5; }
+      .power-label { fill: #a04415; }
+    </style>
+  </defs>
+
+  <rect width="1320" height="620" fill="#f5f8fc"/>
+  <text class="title" x="48" y="60">Vision-guided differential-drive robot</text>
+  <path class="signal" d="M 930 50 H 962" marker-end="url(#signal-arrow)"/>
+  <text class="detail" x="972" y="55">Data / control</text>
+  <path class="power" d="M 1092 50 H 1124" marker-end="url(#power-arrow)"/>
+  <text class="detail" x="1134" y="55">Power</text>
+
+  <g text-anchor="middle">
+    <rect class="card" x="48" y="144" width="150" height="112" rx="12"/>
+    <text class="heading" x="123" y="190">USB webcam</text>
+    <text class="detail" x="123" y="214">Live video</text>
+
+    <rect class="card" x="304" y="144" width="220" height="112" rx="12"/>
+    <text class="heading" x="414" y="175">Single-board computer</text>
+    <text class="detail" x="414" y="198">Raspberry Pi or Orange Pi</text>
+    <text class="detail" x="414" y="220">OpenCV triangle detection</text>
+    <text class="detail" x="414" y="240">Drive command calculation</text>
+
+    <rect class="card" x="641" y="144" width="145" height="112" rx="12"/>
+    <text class="heading" x="713.5" y="190">Arduino</text>
+    <text class="detail" x="713.5" y="214">Motor control</text>
+
+    <rect class="card" x="891" y="144" width="174" height="112" rx="12"/>
+    <text class="heading" x="978" y="190">Motor shield</text>
+    <text class="detail" x="978" y="214">Dual-channel driver</text>
+
+    <rect class="motor-card" x="1145" y="106" width="127" height="76" rx="12"/>
+    <text class="heading" x="1208.5" y="139">Left motor</text>
+    <text class="detail" x="1208.5" y="162">Left wheel</text>
+
+    <rect class="motor-card" x="1145" y="218" width="127" height="76" rx="12"/>
+    <text class="heading" x="1208.5" y="251">Right motor</text>
+    <text class="detail" x="1208.5" y="274">Right wheel</text>
+
+    <path class="signal" d="M 198 200 H 304" marker-end="url(#signal-arrow)"/>
+    <text class="label signal-label" x="251" y="186">USB video</text>
+
+    <path class="signal" d="M 524 200 H 641" marker-end="url(#signal-arrow)"/>
+    <text class="label signal-label" x="582.5" y="186">USB serial</text>
+    <text class="detail" x="582.5" y="224">Signed L/R</text>
+    <text class="detail" x="582.5" y="242">speed targets</text>
+
+    <path class="signal" d="M 786 200 H 891" marker-end="url(#signal-arrow)"/>
+    <text class="label signal-label" x="838.5" y="170">PWM and</text>
+    <text class="label signal-label" x="838.5" y="186">direction</text>
+
+    <path class="power" d="M 1065 174 H 1105 V 144 H 1145" marker-end="url(#power-arrow)"/>
+    <text class="label power-label" x="1105" y="131">Channel A</text>
+    <path class="power" d="M 1065 226 H 1105 V 256 H 1145" marker-end="url(#power-arrow)"/>
+    <text class="label power-label" x="1105" y="277">Channel B</text>
+
+    <rect class="motor-card" x="48" y="388" width="150" height="76" rx="12"/>
+    <text class="heading" x="123" y="432">Battery</text>
+
+    <rect class="motor-card" x="304" y="388" width="220" height="76" rx="12"/>
+    <text class="heading" x="414" y="420">DC/DC regulator</text>
+    <text class="detail" x="414" y="443">Output matched to the SBC</text>
+
+    <path class="power" d="M 198 426 H 304" marker-end="url(#power-arrow)"/>
+    <circle cx="251" cy="426" r="4" fill="#a04415"/>
+    <path class="power" d="M 414 388 V 256" marker-end="url(#power-arrow)"/>
+    <text class="label power-label" x="473" y="326">Regulated DC</text>
+
+    <path class="power" d="M 251 426 V 496 H 978 V 256" marker-end="url(#power-arrow)"/>
+    <text class="label power-label" x="650" y="484">Motor supply</text>
+  </g>
+
+  <path d="M 48 534 H 1272" stroke="#cbd6e2"/>
+  <text class="detail" x="48" y="562">Example setup assumes the Arduino logic is powered over USB and the shield has a separate motor supply input.</text>
+  <text class="detail" x="48" y="586">Match the battery to the motor and driver voltage ratings. Follow the shield documentation for power and ground connections.</text>
+</svg>

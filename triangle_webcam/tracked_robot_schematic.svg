@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="844" viewBox="0 0 1000 844"
+     role="img" aria-labelledby="title description">
+  <title id="title">Vision-guided tracked robot</title>
+  <desc id="description">Top-down layout of a tracked differential-drive robot. A forward-facing
+    USB webcam connects to a Raspberry Pi or Orange Pi. The computer sends speed commands to
+    an Arduino over USB serial. A motor shield mounted on the Arduino drives two gearmotors,
+    each coupled to the rear sprocket of its own track. A battery supplies the motor shield
+    and a DC regulator that powers the computer.</desc>
+
+  <defs>
+    <marker id="data-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#2359a5"/>
+    </marker>
+    <marker id="power-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#a04415"/>
+    </marker>
+    <pattern id="treads" width="116" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 2H116" stroke="#728298" stroke-width="4"/>
+    </pattern>
+    <g id="track">
+      <rect x="0" y="0" width="116" height="572" rx="58" fill="#29384b" stroke="#18283b" stroke-width="2"/>
+      <rect x="0" y="0" width="116" height="572" rx="58" fill="url(#treads)"/>
+      <rect x="17" y="17" width="82" height="538" rx="41" fill="#3d5066" stroke="#a2afbf" stroke-width="2"/>
+      <path d="M58 66V509" stroke="#26364a" stroke-width="19"/>
+      <circle cx="58" cy="66" r="30" fill="#536a82" stroke="#a5b6c8" stroke-width="2"/>
+      <circle cx="58" cy="198" r="24" fill="#536a82" stroke="#a5b6c8" stroke-width="2"/>
+      <circle cx="58" cy="287" r="24" fill="#536a82" stroke="#a5b6c8" stroke-width="2"/>
+      <circle cx="58" cy="376" r="24" fill="#536a82" stroke="#a5b6c8" stroke-width="2"/>
+      <circle cx="58" cy="509" r="34" fill="#29384b" stroke="#cae0f3" stroke-width="5"
+              stroke-dasharray="5 4"/>
+      <circle cx="58" cy="509" r="20" fill="#536a82" stroke="#a5b6c8" stroke-width="2"/>
+    </g>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #18283b; }
+      .title { font-size: 34px; font-weight: 700; }
+      .name { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #42566b; }
+      .small { font-size: 13px; font-weight: 600; }
+      .board { fill: #fff; stroke: #8ba8c8; stroke-width: 1.6; }
+      .power-part { fill: #fff9f2; stroke: #b37b59; stroke-width: 1.6; }
+      .data, .power, .shaft { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+      .data { stroke: #2359a5; }
+      .power { stroke: #a04415; }
+      .shaft { stroke: #3f5268; stroke-width: 6; }
+      .data-label { fill: #2359a5; }
+      .power-label { fill: #a04415; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="844" fill="#f5f8fc"/>
+  <text class="title" x="42" y="53">Vision-guided tracked robot</text>
+  <text class="detail" x="44" y="79">Conceptual component layout · top view</text>
+  <path class="data" d="M686 44H718" marker-end="url(#data-arrow)"/>
+  <text class="detail" x="728" y="49">Data / control</text>
+  <path class="power" d="M686 69H718" marker-end="url(#power-arrow)"/>
+  <text class="detail" x="728" y="74">Electrical power</text>
+  <path class="shaft" d="M852 44H882"/>
+  <text class="detail" x="892" y="49">Drive shaft</text>
+
+  <g text-anchor="middle">
+    <text class="small" x="500" y="123">FRONT</text>
+    <path d="M500 158V133M493 141L500 133 507 141" fill="none" stroke="#42566b" stroke-width="2"/>
+    <rect x="230" y="162" width="540" height="606" rx="39" fill="#e9eff6" stroke="#8fa4ba" stroke-width="2"/>
+    <path d="M260 189H421M579 189H740M260 741H740" fill="none" stroke="#bac9d9" stroke-width="2"/>
+    <use href="#track" x="130" y="177"/>
+    <use href="#track" x="754" y="177"/>
+    <text class="name" x="188" y="793">Left track</text>
+    <text class="name" x="812" y="793">Right track</text>
+
+    <!-- The battery feeds the regulator and the shield on separate branches. -->
+    <path class="data" d="M500 249V290" marker-end="url(#data-arrow)"/>
+    <path class="data" d="M500 376V458" marker-end="url(#data-arrow)"/>
+    <path class="power" d="M319 394V334" marker-end="url(#power-arrow)"/>
+    <path class="power" d="M369 309H395" marker-end="url(#power-arrow)"/>
+    <path class="power" d="M319 476V551H395" marker-end="url(#power-arrow)"/>
+    <path class="power" d="M446 582V621H347V655" marker-end="url(#power-arrow)"/>
+    <path class="power" d="M554 582V621H653V655" marker-end="url(#power-arrow)"/>
+    <path class="shaft" d="M188 686H270M730 686H812"/>
+    <circle cx="188" cy="686" r="6" fill="#cae0f3"/>
+    <circle cx="812" cy="686" r="6" fill="#cae0f3"/>
+
+    <rect class="board" x="431" y="175" width="138" height="74" rx="11"/>
+    <rect x="472" y="169" width="56" height="11" rx="4" fill="#29384b"/>
+    <circle cx="500" cy="201" r="14" fill="#29384b"/>
+    <circle cx="500" cy="201" r="7" fill="#81a9d6"/>
+    <text class="name" x="500" y="233">USB webcam</text>
+    <text class="small data-label" x="552" y="274">USB video</text>
+
+    <rect class="board" x="395" y="290" width="210" height="86" rx="10"/>
+    <text class="name" x="500" y="316">Raspberry Pi / Orange Pi</text>
+    <text class="detail" x="500" y="339">OpenCV triangle detection</text>
+    <text class="detail" x="500" y="359">Left / right drive commands</text>
+    <text class="small data-label" x="546" y="411">USB serial</text>
+
+    <rect class="power-part" x="270" y="282" width="99" height="52" rx="9"/>
+    <text class="name" x="319.5" y="304">DC/DC</text>
+    <text class="detail" x="319.5" y="322">Regulator</text>
+
+    <rect class="power-part" x="270" y="394" width="99" height="82" rx="9"/>
+    <rect x="299" y="409" width="38" height="20" rx="3" fill="none" stroke="#a04415" stroke-width="1.7"/>
+    <path d="M337 416H341V422H337M307 419H315M311 415V423M322 419H330"
+          fill="none" stroke="#a04415" stroke-width="1.7"/>
+    <text class="name" x="319.5" y="454">Battery</text>
+    <text class="small power-label" x="369" y="527">Motor</text>
+    <text class="small power-label" x="369" y="543">supply</text>
+
+    <rect class="board" x="395" y="458" width="210" height="62" rx="10"/>
+    <text class="name" x="500" y="488">Arduino</text>
+    <text class="detail" x="500" y="507">Motor control</text>
+    <rect class="board" x="395" y="520" width="210" height="62" rx="10" style="fill:#eef5ff"/>
+    <text class="name" x="500" y="548">Motor shield</text>
+    <text class="detail" x="500" y="568">Dual-channel driver</text>
+    <text class="small power-label" x="387" y="612">Channel A</text>
+    <text class="small power-label" x="613" y="612">Channel B</text>
+
+    <rect class="power-part" x="270" y="655" width="154" height="62" rx="10"/>
+    <text class="name" x="347" y="682">Left gearmotor</text>
+    <text class="detail" x="347" y="702">Drives left sprocket</text>
+    <rect class="power-part" x="576" y="655" width="154" height="62" rx="10"/>
+    <text class="name" x="653" y="682">Right gearmotor</text>
+    <text class="detail" x="653" y="702">Drives right sprocket</text>
+  </g>
+
+  <text class="detail" x="500" y="821" text-anchor="middle">The robot steers by varying the speed or direction of its two tracks.</text>
+</svg>
