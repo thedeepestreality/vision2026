@@ -11,8 +11,8 @@ from run_opencv import find_triangles_opencv
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--camera", type=int, default=0, help="Webcam index (default: 0)")
-    parser.add_argument("--port", required=True, help="Arduino serial port, e.g. COM3 or /dev/ttyACM0")
+    parser.add_argument("--camera", type=int, default=1, help="Webcam index (default: 0)")
+    parser.add_argument("--port", default="COM11", help="Arduino serial port, e.g. COM3 or /dev/ttyACM0")
     parser.add_argument("--baud", type=int, default=115200, help="Serial baud rate (default: 115200)")
     args = parser.parse_args()
     if args.baud <= 0:
@@ -21,7 +21,7 @@ def main():
     try:
         with serial.Serial(args.port, baudrate=args.baud, write_timeout=0.25) as connection:
             def send_speeds(detected):
-                connection.write(b"50 50\n" if detected else b"0 0\n")
+                connection.write(b"40 40\n" if detected else b"0 0\n")
 
             try:
                 run_camera(args.camera, find_triangles_opencv, send_speeds)

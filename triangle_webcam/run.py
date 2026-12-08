@@ -24,8 +24,8 @@ def run_camera(camera_index, detector, on_detection=None):
             raise SystemExit(f"Could not open webcam {camera_index}.")
 
         # Keep the input small for both detectors.
-        camera.set(cv2.CAP_PROP_FRAME_WIDTH, 320)
-        camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 240)
+        camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
         try:
             while True:
@@ -35,7 +35,7 @@ def run_camera(camera_index, detector, on_detection=None):
 
                 triangles = detector(frame)
                 if on_detection is not None:
-                    on_detection(bool(triangles))
+                    on_detection(triangles)
                 display = annotate_triangles(frame, triangles)
                 cv2.imshow("Triangle webcam | Q/Esc: quit", display)
                 if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
